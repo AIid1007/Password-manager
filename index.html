@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aureum Vault — Your secrets, beautifully kept.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════
+   AUREUM VAULT — Art Nouveau Password Manager
+   ══════════════════════════════════════════════════════ */
+
+:root {
+  --gold: #B8860B;
+  --deep-gold: #8B6914;
+  --olive: #556B2F;
+  --cream: #FFF8DC;
+  --warm-gray: #6B6056;
+  --dark-brown: #3B2F2F;
+  --sage: #8FBC8F;
+  --camel: #C19A6B;
+  --old-lace: #FDF5E6;
+  --light-gold: #F5DEB3;
+  --error: #A0522D;
+  --error-bg: #FFF0E0;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 12px rgba(59,47,47,0.08);
+  --shadow-hover: 0 4px 20px rgba(184,134,11,0.15);
+  --transition: 0.25s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--dark-brown);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--old-lace); }
+::-webkit-scrollbar-thumb { background: var(--camel); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ── Typography ── */
+h1, h2, h3 { font-family: var(--font-display); color: var(--deep-gold); font-weight: 600; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.15rem; }
+
+/* ── Ornamental SVG border (used as decorative element) ── */
+.ornament {
+  display: block;
+  margin: 0 auto;
+  width: 120px;
+  height: 24px;
+  opacity: 0.5;
+}
+
+/* ── Buttons ── */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 24px;
+  border: 2px solid var(--gold);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--deep-gold));
+  color: var(--cream);
+  border-color: var(--deep-gold);
+}
+.btn-primary:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+.btn-secondary {
+  background: var(--cream);
+  color: var(--deep-gold);
+}
+.btn-secondary:hover { background: var(--old-lace); }
+.btn-danger {
+  background: var(--cream);
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-danger:hover { background: var(--error-bg); }
+.btn-sm { padding: 6px 16px; font-size: 13px; }
+.btn-icon {
+  background: none;
+  border: none;
+  color: var(--warm-gray);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+}
+.btn-icon:hover { color: var(--gold); background: rgba(184,134,11,0.08); }
+
+/* ── Form Elements ── */
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--warm-gray);
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  border: 1.5px solid var(--camel);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--dark-brown);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.12);
+}
+.form-input::placeholder { color: var(--camel); }
+.form-input-mono {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+textarea.form-input { resize: vertical; min-height: 80px; }
+select.form-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6056' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+/* ── Password field with toggle ── */
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.password-field .form-input { flex: 1; padding-right: 80px; }
+.password-field-actions {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  gap: 2px;
+}
+
+/* ── Tags Input ── */
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--camel);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  min-height: 42px;
+  cursor: text;
+}
+.tags-container:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,134,11,0.12); }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  background: linear-gradient(135deg, rgba(85,107,47,0.1), rgba(85,107,47,0.05));
+  border: 1px solid var(--olive);
+  border-radius: 50px;
+  font-size: 12px;
+  color: var(--olive);
+  font-weight: 500;
+}
+.tag-remove {
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0.6;
+  background: none;
+  border: none;
+  color: var(--olive);
+}
+.tag-remove:hover { opacity: 1; }
+.tags-input {
+  border: none;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  flex: 1;
+  min-width: 100px;
+  background: transparent;
+}
+
+/* ── Toast ── */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toast {
+  padding: 12px 20px;
+  background: var(--dark-brown);
+  color: var(--cream);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  animation: toastIn 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 360px;
+}
+.toast.success { border-left: 4px solid var(--sage); }
+.toast.warning { border-left: 4px solid var(--gold); }
+.toast.error { border-left: 4px solid var(--error); }
+@keyframes toastIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* ── Modal ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(59,47,47,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+.modal {
+  background: var(--cream);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 32px;
+  width: 90%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 40px rgba(59,47,47,0.2);
+}
+.modal h2 { margin-bottom: 16px; }
+.modal-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ══════════════════════════════════════════════════════
+   SCREENS
+   ══════════════════════════════════════════════════════ */
+
+.screen { display: none; }
+.screen.active { display: flex; }
+
+/* ── Login / Setup Screen ── */
+.auth-screen {
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at top left, rgba(184,134,11,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(85,107,47,0.06) 0%, transparent 50%),
+    var(--cream);
+}
+.auth-card {
+  background: #fff;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 48px 40px;
+  width: 420px;
+  max-width: 95vw;
+  text-align: center;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.auth-card::before, .auth-card::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-color: var(--gold);
+  opacity: 0.3;
+}
+.auth-card::before { top: -2px; left: -2px; border-top: 3px solid; border-left: 3px solid; border-radius: var(--radius) 0 0 0; }
+.auth-card::after { bottom: -2px; right: -2px; border-bottom: 3px solid; border-right: 3px solid; border-radius: 0 0 var(--radius) 0; }
+.auth-logo {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--deep-gold);
+  margin-bottom: 4px;
+}
+.auth-tagline {
+  font-style: italic;
+  color: var(--warm-gray);
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+.auth-card .form-group { text-align: left; }
+.auth-card .btn { width: 100%; justify-content: center; margin-top: 8px; }
+
+/* Strength Meter */
+.strength-meter { height: 6px; border-radius: 3px; background: var(--old-lace); margin-top: 8px; overflow: hidden; }
+.strength-meter-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease, background 0.3s ease; width: 0%; }
+.strength-label { font-size: 12px; margin-top: 4px; font-weight: 500; }
+
+/* ── Main App Layout ── */
+.app-screen {
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+/* Top Bar */
+.top-bar {
+  height: 60px;
+  background: #fff;
+  border-bottom: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.top-bar-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--deep-gold);
+  white-space: nowrap;
+}
+.top-bar-logo span { font-weight: 400; color: var(--camel); }
+.search-bar {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+}
+.search-bar input {
+  width: 100%;
+  padding: 8px 14px 8px 38px;
+  border: 1.5px solid var(--camel);
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  background: var(--old-lace);
+  transition: all var(--transition);
+}
+.search-bar input:focus { background: #fff; border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px rgba(184,134,11,0.1); }
+.search-bar svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--warm-gray); }
+.top-bar-actions { display: flex; gap: 4px; margin-left: auto; }
+
+/* App Body */
+.app-body { display: flex; flex: 1; }
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  background:
+    linear-gradient(180deg, #fff 0%, var(--old-lace) 100%);
+  border-right: 1.5px solid var(--camel);
+  padding: 20px 0;
+  overflow-y: auto;
+  height: calc(100vh - 60px);
+  position: sticky;
+  top: 60px;
+}
+.sidebar-section { padding: 0 16px; margin-bottom: 20px; }
+.sidebar-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--camel);
+  margin-bottom: 8px;
+  padding: 0 8px;
+}
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--dark-brown);
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-body);
+}
+.sidebar-item:hover { background: rgba(184,134,11,0.08); }
+.sidebar-item.active { background: rgba(184,134,11,0.12); color: var(--deep-gold); font-weight: 600; }
+.sidebar-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+.sidebar-item .count {
+  margin-left: auto;
+  font-size: 11px;
+  background: var(--camel);
+  color: #fff;
+  padding: 1px 7px;
+  border-radius: 50px;
+  font-weight: 600;
+}
+.sidebar-divider { height: 1px; background: var(--camel); opacity: 0.3; margin: 12px 16px; }
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 24px 32px;
+  overflow-y: auto;
+  height: calc(100vh - 60px);
+}
+
+/* Dashboard Header */
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.dash-header h1 { font-size: 1.6rem; }
+
+/* Stats Row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: #fff;
+  border: 1.5px solid var(--camel);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  text-align: center;
+  transition: all var(--transition);
+}
+.stat-card:hover { border-color: var(--gold); box-shadow: var(--shadow); }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--deep-gold);
+}
+.stat-label { font-size: 12px; color: var(--warm-gray); margin-top: 2px; }
+
+/* Entry Cards Grid */
+.entries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.entry-card {
+  background: #fff;
+  border: 1.5px solid var(--camel);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+.entry-card:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+.entry-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.entry-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+.entry-icon.login { background: rgba(184,134,11,0.1); color: var(--gold); }
+.entry-icon.card { background: rgba(85,107,47,0.1); color: var(--olive); }
+.entry-icon.note { background: rgba(193,154,107,0.15); color: var(--camel); }
+.entry-card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--dark-brown);
+}
+.entry-card-subtitle {
+  font-size: 13px;
+  color: var(--warm-gray);
+  margin-top: 1px;
+}
+.entry-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.entry-card-category {
+  font-size: 11px;
+  padding: 2px 10px;
+  background: var(--old-lace);
+  border: 1px solid var(--camel);
+  border-radius: 50px;
+  color: var(--warm-gray);
+}
+.entry-card .tag { font-size: 11px; padding: 2px 8px; }
+.entry-card-fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--camel);
+  transition: all var(--transition);
+}
+.entry-card-fav.active { color: var(--gold); }
+
+/* ── Entry Detail / Edit Panel ── */
+.detail-panel {
+  position: fixed;
+  top: 0;
+  right: -560px;
+  width: 540px;
+  height: 100vh;
+  background: #fff;
+  border-left: 2px solid var(--gold);
+  z-index: 200;
+  transition: right 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 30px rgba(59,47,47,0.15);
+}
+.detail-panel.open { right: 0; }
+.detail-panel-header {
+  padding: 20px 24px;
+  border-bottom: 1.5px solid var(--camel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.detail-panel-body {
+  padding: 24px;
+  flex: 1;
+  overflow-y: auto;
+}
+.detail-panel-footer {
+  padding: 16px 24px;
+  border-top: 1.5px solid var(--camel);
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+.detail-panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(59,47,47,0.3);
+  z-index: 199;
+  display: none;
+}
+.detail-panel-overlay.open { display: block; }
+
+/* ── Password Generator Modal ── */
+.gen-controls { display: flex; flex-direction: column; gap: 16px; }
+.gen-output {
+  background: var(--old-lace);
+  border: 1.5px solid var(--camel);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 1px;
+  text-align: center;
+  word-break: break-all;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gen-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gen-slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--gold);
+  height: 6px;
+}
+.gen-slider-row .gen-length {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--deep-gold);
+  min-width: 30px;
+  text-align: center;
+}
+.gen-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+.gen-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--camel);
+  border-radius: 50px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--transition);
+  background: #fff;
+  user-select: none;
+}
+.gen-toggle.active {
+  border-color: var(--gold);
+  background: rgba(184,134,11,0.08);
+  color: var(--deep-gold);
+}
+.gen-toggle input { display: none; }
+.gen-actions { display: flex; gap: 10px; justify-content: center; }
+
+/* ── Settings Screen ── */
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 800px;
+}
+.settings-card {
+  background: #fff;
+  border: 1.5px solid var(--camel);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.settings-card h3 { margin-bottom: 16px; color: var(--deep-gold); }
+.settings-card.full-width { grid-column: 1 / -1; }
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--old-lace);
+}
+.setting-row:last-child { border-bottom: none; }
+.setting-label { font-size: 14px; }
+.setting-label small { display: block; font-size: 12px; color: var(--warm-gray); font-weight: 400; }
+
+/* Toggle switch */
+.toggle-switch {
+  width: 44px;
+  height: 24px;
+  background: var(--camel);
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.toggle-switch.active { background: var(--gold); }
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: transform var(--transition);
+}
+.toggle-switch.active::after { transform: translateX(20px); }
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--warm-gray);
+}
+.empty-state svg { width: 80px; height: 80px; color: var(--camel); margin-bottom: 16px; opacity: 0.5; }
+.empty-state h3 { color: var(--camel); margin-bottom: 8px; }
+.empty-state p { font-size: 14px; max-width: 320px; margin: 0 auto 20px; }
+
+/* ── Utility ── */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mb-16 { margin-bottom: 16px; }
+.flex-gap { display: flex; gap: 8px; align-items: center; }
+
+/* ── Lock screen animation ── */
+.lock-ring {
+  width: 64px;
+  height: 64px;
+  border: 3px solid var(--camel);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  animation: spin 1.2s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     SCREEN: First-Time Setup
+     ══════════════════════════════════════════════════════ -->
+<div id="screen-setup" class="screen auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">Aureum Vault</div>
+    <div class="auth-tagline">Your secrets, beautifully kept.</div>
+    <svg class="ornament" viewBox="0 0 120 24"><path d="M10,12 Q30,2 60,12 Q90,22 110,12" stroke="#B8860B" fill="none" stroke-width="1.5" opacity="0.5"/><circle cx="60" cy="12" r="3" fill="#B8860B" opacity="0.3"/></svg>
+    <div style="height:24px"></div>
+    <p style="font-size:14px;color:var(--warm-gray);margin-bottom:24px;">Create a master password to encrypt your vault. You will need this password every time you open Aureum Vault. <strong>There is no recovery if you forget it.</strong></p>
+    <div class="form-group">
+      <label>Master Password</label>
+      <div class="password-field">
+        <input type="password" id="setup-password" class="form-input form-input-mono" placeholder="Minimum 12 characters">
+        <div class="password-field-actions">
+          <button class="btn-icon" onclick="togglePasswordVis('setup-password')" title="Show password">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="strength-meter"><div id="setup-strength-fill" class="strength-meter-fill"></div></div>
+      <div id="setup-strength-label" class="strength-label" style="color:var(--warm-gray)"></div>
+    </div>
+    <div class="form-group">
+      <label>Confirm Password</label>
+      <input type="password" id="setup-confirm" class="form-input form-input-mono" placeholder="Re-enter password">
+    </div>
+    <div class="form-group">
+      <label>Password Hint <span style="font-weight:400;color:var(--camel)">(optional)</span></label>
+      <input type="text" id="setup-hint" class="form-input" placeholder="A hint only you would understand">
+    </div>
+    <div id="setup-error" style="color:var(--error);font-size:13px;margin-bottom:12px;min-height:20px;"></div>
+    <button class="btn btn-primary" onclick="App.handleSetup()">Create Vault</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SCREEN: Login
+     ══════════════════════════════════════════════════════ -->
+<div id="screen-login" class="screen auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">Aureum Vault</div>
+    <div class="auth-tagline">Your secrets, beautifully kept.</div>
+    <svg class="ornament" viewBox="0 0 120 24"><path d="M10,12 Q30,2 60,12 Q90,22 110,12" stroke="#B8860B" fill="none" stroke-width="1.5" opacity="0.5"/><circle cx="60" cy="12" r="3" fill="#B8860B" opacity="0.3"/></svg>
+    <div style="height:24px"></div>
+    <div class="form-group">
+      <label>Master Password</label>
+      <div class="password-field">
+        <input type="password" id="login-password" class="form-input form-input-mono" placeholder="Enter your master password"
+               onkeydown="if(event.key==='Enter')App.handleLogin()">
+        <div class="password-field-actions">
+          <button class="btn-icon" onclick="togglePasswordVis('login-password')" title="Show password">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="login-hint" class="hidden" style="text-align:left;font-size:13px;color:var(--warm-gray);margin-bottom:12px;padding:8px 12px;background:var(--old-lace);border-radius:var(--radius-sm);">
+      <strong>Hint:</strong> <span id="login-hint-text"></span>
+    </div>
+    <div id="login-error" style="color:var(--error);font-size:13px;margin-bottom:12px;min-height:20px;"></div>
+    <button class="btn btn-primary" onclick="App.handleLogin()">Unlock Vault</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SCREEN: Main App
+     ══════════════════════════════════════════════════════ -->
+<div id="screen-app" class="screen app-screen">
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-logo">Aureum <span>Vault</span></div>
+    <div class="search-bar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="search-input" placeholder="Search entries..." oninput="App.handleSearch(this.value)">
+    </div>
+    <div class="top-bar-actions">
+      <button class="btn-icon" onclick="App.showGenerator()" title="Password Generator">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><circle cx="12" cy="16" r="1.5"/></svg>
+      </button>
+      <button class="btn-icon" onclick="App.showSettings()" title="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <button class="btn-icon" onclick="App.lockVault()" title="Lock Vault">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Type</div>
+        <button class="sidebar-item active" data-filter="all" onclick="App.filterByType('all', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          All Entries <span class="count" id="count-all">0</span>
+        </button>
+        <button class="sidebar-item" data-filter="login" onclick="App.filterByType('login', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0112 0v1"/></svg>
+          Logins <span class="count" id="count-login">0</span>
+        </button>
+        <button class="sidebar-item" data-filter="card" onclick="App.filterByType('card', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          Cards <span class="count" id="count-card">0</span>
+        </button>
+        <button class="sidebar-item" data-filter="note" onclick="App.filterByType('note', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8m8 4H8m2-8H8"/></svg>
+          Secure Notes <span class="count" id="count-note">0</span>
+        </button>
+        <button class="sidebar-item" data-filter="favorites" onclick="App.filterByType('favorites', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          Favorites <span class="count" id="count-fav">0</span>
+        </button>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Categories</div>
+        <div id="sidebar-categories"></div>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Tags</div>
+        <div id="sidebar-tags" style="display:flex;flex-wrap:wrap;gap:6px;padding:0 8px;"></div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content" id="main-content">
+      <!-- Dashboard View (default) -->
+      <div id="view-dashboard">
+        <div class="dash-header">
+          <h1 id="dash-title">All Entries</h1>
+          <button class="btn btn-primary" onclick="App.showAddEntry()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m-7-7h14"/></svg>
+            Add Entry
+          </button>
+        </div>
+        <div class="stats-row" id="stats-row">
+          <div class="stat-card"><div class="stat-number" id="stat-total">0</div><div class="stat-label">Total Entries</div></div>
+          <div class="stat-card"><div class="stat-number" id="stat-logins">0</div><div class="stat-label">Logins</div></div>
+          <div class="stat-card"><div class="stat-number" id="stat-cards">0</div><div class="stat-label">Cards</div></div>
+          <div class="stat-card"><div class="stat-number" id="stat-notes">0</div><div class="stat-label">Notes</div></div>
+        </div>
+        <div id="entries-container" class="entries-grid"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><circle cx="12" cy="16" r="1.5"/></svg>
+          <h3>Your vault is empty</h3>
+          <p>Start by adding your first login, card, or secure note. Your data never leaves this browser.</p>
+          <button class="btn btn-primary" onclick="App.showAddEntry()">Add Your First Entry</button>
+        </div>
+      </div>
+
+      <!-- Settings View -->
+      <div id="view-settings" class="hidden">
+        <div class="dash-header">
+          <h1>Settings</h1>
+          <button class="btn btn-secondary" onclick="App.showDashboard()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m7-7l-7 7 7 7"/></svg>
+            Back
+          </button>
+        </div>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>Security</h3>
+            <div class="setting-row">
+              <div class="setting-label">Auto-lock Timeout<br><small>Lock vault after inactivity</small></div>
+              <select class="form-input" style="width:auto" id="setting-autolock" onchange="App.updateSetting('autoLockMinutes', this.value)">
+                <option value="1">1 minute</option>
+                <option value="5">5 minutes</option>
+                <option value="15" selected>15 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="60">1 hour</option>
+                <option value="0">Never</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">Clipboard Timeout<br><small>Clear clipboard after copy</small></div>
+              <select class="form-input" style="width:auto" id="setting-clipboard" onchange="App.updateSetting('clipboardSeconds', this.value)">
+                <option value="15">15 seconds</option>
+                <option value="30" selected>30 seconds</option>
+                <option value="60">60 seconds</option>
+                <option value="90">90 seconds</option>
+              </select>
+            </div>
+          </div>
+          <div class="settings-card">
+            <h3>Data</h3>
+            <div class="setting-row">
+              <div class="setting-label">Export Encrypted Backup<br><small>Download encrypted vault file</small></div>
+              <button class="btn btn-secondary btn-sm" onclick="App.exportEncrypted()">Export</button>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">Export as CSV<br><small>Plaintext — handle with care</small></div>
+              <button class="btn btn-secondary btn-sm" onclick="App.exportCSV()">Export CSV</button>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">Import Encrypted Backup<br><small>Restore from backup file</small></div>
+              <button class="btn btn-secondary btn-sm" onclick="document.getElementById('import-encrypted-file').click()">Import</button>
+              <input type="file" id="import-encrypted-file" accept=".json" class="hidden" onchange="App.importEncrypted(this)">
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">Import CSV<br><small>Import logins from CSV</small></div>
+              <button class="btn btn-secondary btn-sm" onclick="document.getElementById('import-csv-file').click()">Import CSV</button>
+              <input type="file" id="import-csv-file" accept=".csv" class="hidden" onchange="App.importCSV(this)">
+            </div>
+          </div>
+          <div class="settings-card full-width">
+            <h3 style="color:var(--error)">Danger Zone</h3>
+            <div class="setting-row">
+              <div class="setting-label">Change Master Password<br><small>Re-encrypts your entire vault</small></div>
+              <button class="btn btn-danger btn-sm" onclick="App.showChangePassword()">Change Password</button>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">Destroy Vault<br><small>Permanently delete all data. This cannot be undone.</small></div>
+              <button class="btn btn-danger btn-sm" onclick="App.destroyVault()">Destroy Vault</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     Detail / Edit Panel (slides in from right)
+     ══════════════════════════════════════════════════════ -->
+<div class="detail-panel-overlay" id="panel-overlay" onclick="App.closePanel()"></div>
+<div class="detail-panel" id="detail-panel">
+  <div class="detail-panel-header">
+    <h2 id="panel-title">New Entry</h2>
+    <button class="btn-icon" onclick="App.closePanel()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="detail-panel-body" id="panel-body"></div>
+  <div class="detail-panel-footer" id="panel-footer"></div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ══════════════════════════════════════════════════════
+     JAVASCRIPT
+     ══════════════════════════════════════════════════════ -->
+<script>
+// ── Utility Functions ──
+function $(id) { return document.getElementById(id); }
+function togglePasswordVis(inputId) {
+  const inp = $(inputId);
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+function showToast(message, type = 'success', duration = 3000) {
+  const container = $('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.3s'; setTimeout(() => toast.remove(), 300); }, duration);
+}
+function generateId() { return Date.now().toString(36) + Math.random().toString(36).substr(2, 9); }
+
+// ── Password Strength ──
+function getPasswordStrength(pw) {
+  if (!pw) return { score: 0, label: '', color: 'var(--camel)' };
+  let score = 0;
+  if (pw.length >= 8) score++;
+  if (pw.length >= 12) score++;
+  if (pw.length >= 16) score++;
+  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
+  if (/\d/.test(pw)) score++;
+  if (/[^a-zA-Z0-9]/.test(pw)) score++;
+  if (pw.length >= 20) score++;
+  const levels = [
+    { max: 2, label: 'Weak', color: 'var(--error)' },
+    { max: 3, label: 'Fair', color: '#CC8800' },
+    { max: 5, label: 'Good', color: 'var(--olive)' },
+    { max: 7, label: 'Strong', color: 'var(--sage)' },
+    { max: 99, label: 'Excellent', color: 'var(--gold)' }
+  ];
+  const level = levels.find(l => score <= l.max);
+  return { score: Math.min(score / 7 * 100, 100), label: level.label, color: level.color };
+}
+
+// ══════════════════════════════════════════════════════
+// CRYPTO MODULE — Web Crypto API
+// ══════════════════════════════════════════════════════
+const Crypto = {
+  async deriveKey(password, salt) {
+    const enc = new TextEncoder();
+    const keyMaterial = await window.crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+    return window.crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' },
+      keyMaterial,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt', 'decrypt']
+    );
+  },
+  async encrypt(data, password) {
+    const salt = window.crypto.getRandomValues(new Uint8Array(16));
+    const iv = window.crypto.getRandomValues(new Uint8Array(12));
+    const key = await this.deriveKey(password, salt);
+    const enc = new TextEncoder();
+    const ciphertext = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(data)));
+    const result = {
+      salt: Array.from(salt),
+      iv: Array.from(iv),
+      data: Array.from(new Uint8Array(ciphertext))
+    };
+    return JSON.stringify(result);
+  },
+  async decrypt(encryptedStr, password) {
+    const { salt, iv, data } = JSON.parse(encryptedStr);
+    const key = await this.deriveKey(password, new Uint8Array(salt));
+    const decrypted = await window.crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: new Uint8Array(iv) },
+      key,
+      new Uint8Array(data)
+    );
+    return JSON.parse(new TextDecoder().decode(decrypted));
+  }
+};
+
+// ══════════════════════════════════════════════════════
+// PASSWORD GENERATOR
+// ══════════════════════════════════════════════════════
+const Generator = {
+  generate(length = 16, options = {}) {
+    const { uppercase = true, lowercase = true, numbers = true, symbols = true, excludeAmbiguous = false } = options;
+    let chars = '';
+    let upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let lower = 'abcdefghijklmnopqrstuvwxyz';
+    let nums = '0123456789';
+    let syms = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+    if (excludeAmbiguous) {
+      upper = upper.replace(/[OI]/g, '');
+      lower = lower.replace(/[l]/g, '');
+      nums = nums.replace(/[01]/g, '');
+    }
+    if (uppercase) chars += upper;
+    if (lowercase) chars += lower;
+    if (numbers) chars += nums;
+    if (symbols) chars += syms;
+    if (!chars) chars = lower;
+    const array = new Uint32Array(length);
+    window.crypto.getRandomValues(array);
+    let result = '';
+    for (let i = 0; i < length; i++) {
+      result += chars[array[i] % chars.length];
+    }
+    return result;
+  }
+};
+
+// ══════════════════════════════════════════════════════
+// CLIPBOARD MANAGER
+// ══════════════════════════════════════════════════════
+const Clipboard = {
+  timeout: null,
+  async copy(text, label = 'Value') {
+    try {
+      await navigator.clipboard.writeText(text);
+      if (this.timeout) clearTimeout(this.timeout);
+      const seconds = App.settings.clipboardSeconds || 30;
+      showToast(`${label} copied! Clearing in ${seconds}s`, 'success', seconds * 1000);
+      this.timeout = setTimeout(async () => {
+        try { await navigator.clipboard.writeText(''); } catch(e) {}
+      }, seconds * 1000);
+    } catch(e) {
+      showToast('Failed to copy to clipboard', 'error');
+    }
+  }
+};
+
+// ══════════════════════════════════════════════════════
+// CATEGORIES
+// ══════════════════════════════════════════════════════
+const CATEGORIES = ['Social', 'Finance', 'Work', 'Shopping', 'Entertainment', 'Development', 'Other'];
+
+// ══════════════════════════════════════════════════════
+// MAIN APP
+// ══════════════════════════════════════════════════════
+const App = {
+  vault: null,
+  password: null,
+  settings: { autoLockMinutes: 15, clipboardSeconds: 30 },
+  currentFilter: { type: 'all', category: null, tag: null, search: '' },
+  autoLockTimer: null,
+  failedAttempts: 0,
+
+  init() {
+    const hasVault = localStorage.getItem('aureum_vault');
+    if (hasVault) {
+      this.showScreen('login');
+      const hint = localStorage.getItem('aureum_hint');
+      if (hint) { $('login-hint-text').textContent = hint; }
+    } else {
+      this.showScreen('setup');
+    }
+    // Load public settings
+    try {
+      const s = JSON.parse(localStorage.getItem('aureum_settings_public') || '{}');
+      this.settings = { ...this.settings, ...s };
+    } catch(e) {}
+    this.setupAutoLock();
+    $('setup-password').addEventListener('input', (e) => this.updateStrengthMeter(e.target.value));
+  },
+
+  showScreen(name) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    $(`screen-${name}`).classList.add('active');
+  },
+
+  updateStrengthMeter(pw) {
+    const s = getPasswordStrength(pw);
+    $('setup-strength-fill').style.width = s.score + '%';
+    $('setup-strength-fill').style.background = s.color;
+    $('setup-strength-label').textContent = s.label;
+    $('setup-strength-label').style.color = s.color;
+  },
+
+  // ── Setup ──
+  async handleSetup() {
+    const pw = $('setup-password').value;
+    const confirm = $('setup-confirm').value;
+    const hint = $('setup-hint').value.trim();
+    const errEl = $('setup-error');
+
+    if (pw.length < 12) { errEl.textContent = 'Password must be at least 12 characters.'; return; }
+    if (pw !== confirm) { errEl.textContent = 'Passwords do not match.'; return; }
+    errEl.textContent = '';
+
+    const vault = {
+      version: '1.0.0',
+      createdAt: new Date().toISOString(),
+      modifiedAt: new Date().toISOString(),
+      entries: [],
+      tags: []
+    };
+
+    try {
+      const encrypted = await Crypto.encrypt(vault, pw);
+      localStorage.setItem('aureum_vault', encrypted);
+      if (hint) localStorage.setItem('aureum_hint', hint);
+      localStorage.setItem('aureum_settings_public', JSON.stringify(this.settings));
+      this.vault = vault;
+      this.password = pw;
+      this.showScreen('app');
+      this.renderDashboard();
+      showToast('Vault created successfully!', 'success');
+    } catch(e) {
+      errEl.textContent = 'Failed to create vault. Please try again.';
+      console.error(e);
+    }
+  },
+
+  // ── Login ──
+  async handleLogin() {
+    const pw = $('login-password').value;
+    const errEl = $('login-error');
+    const encrypted = localStorage.getItem('aureum_vault');
+
+    if (!pw) { errEl.textContent = 'Please enter your master password.'; return; }
+
+    try {
+      const vault = await Crypto.decrypt(encrypted, pw);
+      this.vault = vault;
+      this.password = pw;
+      this.failedAttempts = 0;
+      $('login-password').value = '';
+      errEl.textContent = '';
+      this.showScreen('app');
+      this.renderDashboard();
+      this.resetAutoLock();
+    } catch(e) {
+      this.failedAttempts++;
+      errEl.textContent = 'Incorrect password. Please try again.';
+      if (this.failedAttempts >= 2) {
+        const hint = localStorage.getItem('aureum_hint');
+        if (hint) { $('login-hint').classList.remove('hidden'); }
+      }
+    }
+  },
+
+  // ── Lock ──
+  lockVault() {
+    this.vault = null;
+    this.password = null;
+    this.closePanel();
+    this.showScreen('login');
+    showToast('Vault locked', 'warning');
+  },
+
+  // ── Auto-lock ──
+  setupAutoLock() {
+    ['mousemove', 'keydown', 'click', 'scroll'].forEach(evt => {
+      document.addEventListener(evt, () => this.resetAutoLock(), { passive: true });
+    });
+  },
+  resetAutoLock() {
+    if (this.autoLockTimer) clearTimeout(this.autoLockTimer);
+    const mins = parseInt(this.settings.autoLockMinutes);
+    if (mins > 0 && this.vault) {
+      this.autoLockTimer = setTimeout(() => this.lockVault(), mins * 60 * 1000);
+    }
+  },
+
+  // ── Save Vault ──
+  async saveVault() {
+    if (!this.vault || !this.password) return;
+    this.vault.modifiedAt = new Date().toISOString();
+    const encrypted = await Crypto.encrypt(this.vault, this.password);
+    localStorage.setItem('aureum_vault', encrypted);
+  },
+
+  // ── Render Dashboard ──
+  renderDashboard() {
+    $('view-settings').classList.add('hidden');
+    $('view-dashboard').classList.remove('hidden');
+    this.renderStats();
+    this.renderEntries();
+    this.renderSidebar();
+  },
+
+  renderStats() {
+    const e = this.vault.entries;
+    $('stat-total').textContent = e.length;
+    $('stat-logins').textContent = e.filter(x => x.type === 'login').length;
+    $('stat-cards').textContent = e.filter(x => x.type === 'card').length;
+    $('stat-notes').textContent = e.filter(x => x.type === 'note').length;
+  },
+
+  renderSidebar() {
+    const e = this.vault.entries;
+    $('count-all').textContent = e.length;
+    $('count-login').textContent = e.filter(x => x.type === 'login').length;
+    $('count-card').textContent = e.filter(x => x.type === 'card').length;
+    $('count-note').textContent = e.filter(x => x.type === 'note').length;
+    $('count-fav').textContent = e.filter(x => x.favorite).length;
+
+    // Categories
+    const catContainer = $('sidebar-categories');
+    catContainer.innerHTML = '';
+    CATEGORIES.forEach(cat => {
+      const count = e.filter(x => x.category === cat).length;
+      const btn = document.createElement('button');
+      btn.className = 'sidebar-item' + (this.currentFilter.category === cat ? ' active' : '');
+      btn.innerHTML = `<span style="width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;">◆</span> ${cat} <span class="count">${count}</span>`;
+      btn.onclick = () => { this.filterByCategory(cat); };
+      catContainer.appendChild(btn);
+    });
+
+    // Tags
+    const tagContainer = $('sidebar-tags');
+    tagContainer.innerHTML = '';
+    const allTags = new Set();
+    e.forEach(entry => (entry.tags || []).forEach(t => allTags.add(t)));
+    allTags.forEach(tag => {
+      const el = document.createElement('span');
+      el.className = 'tag' + (this.currentFilter.tag === tag ? ' active' : '');
+      el.style.cursor = 'pointer';
+      if (this.currentFilter.tag === tag) { el.style.background = 'rgba(85,107,47,0.25)'; }
+      el.textContent = tag;
+      el.onclick = () => this.filterByTag(tag);
+      tagContainer.appendChild(el);
+    });
+  },
+
+  getFilteredEntries() {
+    let entries = [...(this.vault.entries || [])];
+    const f = this.currentFilter;
+    if (f.type === 'favorites') entries = entries.filter(e => e.favorite);
+    else if (f.type !== 'all') entries = entries.filter(e => e.type === f.type);
+    if (f.category) entries = entries.filter(e => e.category === f.category);
+    if (f.tag) entries = entries.filter(e => (e.tags || []).includes(f.tag));
+    if (f.search) {
+      const q = f.search.toLowerCase();
+      entries = entries.filter(e =>
+        (e.name || '').toLowerCase().includes(q) ||
+        (e.username || '').toLowerCase().includes(q) ||
+        (e.url || '').toLowerCase().includes(q) ||
+        (e.notes || '').toLowerCase().includes(q) ||
+        (e.tags || []).some(t => t.toLowerCase().includes(q))
+      );
+    }
+    return entries.sort((a, b) => new Date(b.modifiedAt) - new Date(a.modifiedAt));
+  },
+
+  renderEntries() {
+    const entries = this.getFilteredEntries();
+    const container = $('entries-container');
+    const empty = $('empty-state');
+
+    if (entries.length === 0 && this.vault.entries.length === 0) {
+      container.innerHTML = '';
+      empty.classList.remove('hidden');
+      $('stats-row').classList.add('hidden');
+      return;
+    }
+    empty.classList.add('hidden');
+    $('stats-row').classList.remove('hidden');
+
+    if (entries.length === 0) {
+      container.innerHTML = '<div class="empty-state"><h3>No matching entries</h3><p>Try adjusting your search or filters.</p></div>';
+      return;
+    }
+
+    container.innerHTML = entries.map(entry => {
+      const icon = entry.type === 'login' ? '🔑' : entry.type === 'card' ? '💳' : '📝';
+      const subtitle = entry.type === 'login' ? (entry.username || entry.url || '') :
+                        entry.type === 'card' ? ('•••• ' + (entry.cardNumber || '').slice(-4)) :
+                        (entry.content || '').substring(0, 50);
+      const tags = (entry.tags || []).slice(0, 3).map(t => `<span class="tag">${this.escapeHtml(t)}</span>`).join('');
+      return `
+        <div class="entry-card" onclick="App.viewEntry('${entry.id}')">
+          <button class="entry-card-fav ${entry.favorite ? 'active' : ''}" onclick="event.stopPropagation();App.toggleFavorite('${entry.id}')">
+            ${entry.favorite ? '★' : '☆'}
+          </button>
+          <div class="entry-card-header">
+            <div class="entry-icon ${entry.type}">${icon}</div>
+            <div>
+              <div class="entry-card-title">${this.escapeHtml(entry.name)}</div>
+              <div class="entry-card-subtitle">${this.escapeHtml(subtitle)}</div>
+            </div>
+          </div>
+          <div class="entry-card-meta">
+            ${entry.category ? `<span class="entry-card-category">${entry.category}</span>` : ''}
+            ${tags}
+          </div>
+        </div>`;
+    }).join('');
+  },
+
+  // ── Filters ──
+  filterByType(type, btnEl) {
+    this.currentFilter.type = type;
+    this.currentFilter.category = null;
+    this.currentFilter.tag = null;
+    document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    const titles = { all: 'All Entries', login: 'Logins', card: 'Cards', note: 'Secure Notes', favorites: 'Favorites' };
+    $('dash-title').textContent = titles[type] || 'All Entries';
+    this.renderEntries();
+    this.renderSidebar();
+  },
+  filterByCategory(cat) {
+    if (this.currentFilter.category === cat) { this.currentFilter.category = null; }
+    else { this.currentFilter.category = cat; }
+    this.renderEntries();
+    this.renderSidebar();
+  },
+  filterByTag(tag) {
+    if (this.currentFilter.tag === tag) { this.currentFilter.tag = null; }
+    else { this.currentFilter.tag = tag; }
+    this.renderEntries();
+    this.renderSidebar();
+  },
+  handleSearch(value) {
+    this.currentFilter.search = value;
+    this.renderEntries();
+  },
+
+  // ── Favorites ──
+  toggleFavorite(id) {
+    const entry = this.vault.entries.find(e => e.id === id);
+    if (entry) {
+      entry.favorite = !entry.favorite;
+      entry.modifiedAt = new Date().toISOString();
+      this.saveVault();
+      this.renderDashboard();
+    }
+  },
+
+  // ── Panel (Add / Edit / View) ──
+  showAddEntry() {
+    this.openPanel('New Entry', this.renderEntryTypeSelector(), '');
+  },
+
+  renderEntryTypeSelector() {
+    return `
+      <p style="color:var(--warm-gray);margin-bottom:20px;">What would you like to store?</p>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <button class="btn btn-secondary" style="justify-content:flex-start;padding:16px 20px;" onclick="App.showEntryForm('login')">
+          <span style="font-size:20px;">🔑</span> Website / App Login
+        </button>
+        <button class="btn btn-secondary" style="justify-content:flex-start;padding:16px 20px;" onclick="App.showEntryForm('card')">
+          <span style="font-size:20px;">💳</span> Credit / Debit Card
+        </button>
+        <button class="btn btn-secondary" style="justify-content:flex-start;padding:16px 20px;" onclick="App.showEntryForm('note')">
+          <span style="font-size:20px;">📝</span> Secure Note
+        </button>
+      </div>`;
+  },
+
+  showEntryForm(type, entry = null) {
+    const isEdit = !!entry;
+    const title = isEdit ? `Edit ${entry.name}` : (type === 'login' ? 'New Login' : type === 'card' ? 'New Card' : 'New Note');
+    let html = '';
+
+    if (type === 'login') {
+      html = `
+        <div class="form-group"><label>Entry Name *</label><input class="form-input" id="ef-name" value="${this.escapeAttr(entry?.name || '')}" placeholder="e.g., Gmail — Personal"></div>
+        <div class="form-group"><label>Website URL</label><input class="form-input" id="ef-url" value="${this.escapeAttr(entry?.url || '')}" placeholder="https://"></div>
+        <div class="form-group"><label>Username / Email *</label><input class="form-input" id="ef-username" value="${this.escapeAttr(entry?.username || '')}"></div>
+        <div class="form-group"><label>Password *</label>
+          <div class="password-field">
+            <input type="password" class="form-input form-input-mono" id="ef-password" value="${this.escapeAttr(entry?.password || '')}">
+            <div class="password-field-actions">
+              <button class="btn-icon" onclick="togglePasswordVis('ef-password')" title="Show"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              <button class="btn-icon" onclick="App.fillFromGenerator('ef-password')" title="Generate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.78 7.78 5.5 5.5 0 017.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="form-group"><label>Category</label>
+          <select class="form-input" id="ef-category">${CATEGORIES.map(c => `<option ${entry?.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+        </div>
+        <div class="form-group"><label>Tags</label>
+          <div class="tags-container" onclick="this.querySelector('.tags-input').focus()">
+            <span id="ef-tags-list"></span>
+            <input class="tags-input" id="ef-tags-input" placeholder="Type and press Enter" onkeydown="App.handleTagKey(event)">
+          </div>
+        </div>
+        <div class="form-group"><label>Notes</label><textarea class="form-input" id="ef-notes" rows="3">${this.escapeHtml(entry?.notes || '')}</textarea></div>`;
+    } else if (type === 'card') {
+      html = `
+        <div class="form-group"><label>Card Name *</label><input class="form-input" id="ef-name" value="${this.escapeAttr(entry?.name || '')}" placeholder="e.g., HDFC Visa Platinum"></div>
+        <div class="form-group"><label>Cardholder Name *</label><input class="form-input" id="ef-cardholder" value="${this.escapeAttr(entry?.cardholder || '')}"></div>
+        <div class="form-group"><label>Card Number *</label>
+          <div class="password-field">
+            <input type="password" class="form-input form-input-mono" id="ef-cardNumber" value="${this.escapeAttr(entry?.cardNumber || '')}" placeholder="1234 5678 9012 3456" maxlength="19">
+            <div class="password-field-actions">
+              <button class="btn-icon" onclick="togglePasswordVis('ef-cardNumber')" title="Show"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group"><label>Expiry (MM/YY) *</label><input class="form-input" id="ef-expiry" value="${this.escapeAttr(entry?.expiry || '')}" placeholder="MM/YY" maxlength="5"></div>
+          <div class="form-group"><label>CVV *</label>
+            <div class="password-field">
+              <input type="password" class="form-input form-input-mono" id="ef-cvv" value="${this.escapeAttr(entry?.cvv || '')}" maxlength="4">
+              <div class="password-field-actions">
+                <button class="btn-icon" onclick="togglePasswordVis('ef-cvv')" title="Show"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group"><label>Billing Address</label><textarea class="form-input" id="ef-billing" rows="2">${this.escapeHtml(entry?.billing || '')}</textarea></div>
+        <div class="form-group"><label>Tags</label>
+          <div class="tags-container" onclick="this.querySelector('.tags-input').focus()">
+            <span id="ef-tags-list"></span>
+            <input class="tags-input" id="ef-tags-input" placeholder="Type and press Enter" onkeydown="App.handleTagKey(event)">
+          </div>
+        </div>
+        <div class="form-group"><label>Notes</label><textarea class="form-input" id="ef-notes" rows="3">${this.escapeHtml(entry?.notes || '')}</textarea></div>`;
+    } else {
+      html = `
+        <div class="form-group"><label>Title *</label><input class="form-input" id="ef-name" value="${this.escapeAttr(entry?.name || '')}" placeholder="e.g., Home Wi-Fi Credentials"></div>
+        <div class="form-group"><label>Content *</label><textarea class="form-input" id="ef-content" rows="8" placeholder="Your secure note...">${this.escapeHtml(entry?.content || '')}</textarea></div>
+        <div class="form-group"><label>Category</label>
+          <select class="form-input" id="ef-category">${CATEGORIES.map(c => `<option ${entry?.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+        </div>
+        <div class="form-group"><label>Tags</label>
+          <div class="tags-container" onclick="this.querySelector('.tags-input').focus()">
+            <span id="ef-tags-list"></span>
+            <input class="tags-input" id="ef-tags-input" placeholder="Type and press Enter" onkeydown="App.handleTagKey(event)">
+          </div>
+        </div>`;
+    }
+
+    const footerHtml = `
+      ${isEdit ? `<button class="btn btn-danger btn-sm" onclick="App.deleteEntry('${entry.id}')">Delete</button><div style="flex:1"></div>` : ''}
+      <button class="btn btn-secondary" onclick="App.closePanel()">Cancel</button>
+      <button class="btn btn-primary" onclick="App.saveEntry('${type}', ${isEdit ? `'${entry.id}'` : 'null'})">${isEdit ? 'Save Changes' : 'Add Entry'}</button>`;
+
+    this.openPanel(title, html, footerHtml);
+
+    // Init tags
+    this._editTags = [...(entry?.tags || [])];
+    this.renderEditTags();
+  },
+
+  _editTags: [],
+  renderEditTags() {
+    const container = $('ef-tags-list');
+    if (!container) return;
+    container.innerHTML = this._editTags.map(t =>
+      `<span class="tag">${this.escapeHtml(t)} <button class="tag-remove" onclick="App.removeEditTag('${this.escapeAttr(t)}')">&times;</button></span>`
+    ).join('');
+  },
+  handleTagKey(e) {
+    if (e.key === 'Enter' && e.target.value.trim()) {
+      e.preventDefault();
+      const tag = e.target.value.trim();
+      if (!this._editTags.includes(tag)) {
+        this._editTags.push(tag);
+        this.renderEditTags();
+      }
+      e.target.value = '';
+    }
+  },
+  removeEditTag(tag) {
+    this._editTags = this._editTags.filter(t => t !== tag);
+    this.renderEditTags();
+  },
+
+  fillFromGenerator(fieldId) {
+    const pw = Generator.generate(16, { uppercase: true, lowercase: true, numbers: true, symbols: true });
+    $(fieldId).value = pw;
+    $(fieldId).type = 'text';
+    showToast('Password generated!', 'success');
+  },
+
+  // ── Save Entry ──
+  async saveEntry(type, editId) {
+    const name = $('ef-name')?.value.trim();
+    if (!name) { showToast('Entry name is required.', 'error'); return; }
+
+    let entry;
+    if (editId) {
+      entry = this.vault.entries.find(e => e.id === editId);
+      entry.modifiedAt = new Date().toISOString();
+    } else {
+      entry = { id: generateId(), type, createdAt: new Date().toISOString(), modifiedAt: new Date().toISOString(), favorite: false };
+      this.vault.entries.push(entry);
+    }
+
+    entry.name = name;
+    entry.tags = [...this._editTags];
+    entry.notes = $('ef-notes')?.value || '';
+
+    if (type === 'login') {
+      entry.url = $('ef-url')?.value.trim() || '';
+      entry.username = $('ef-username')?.value.trim() || '';
+      entry.password = $('ef-password')?.value || '';
+      entry.category = $('ef-category')?.value || 'Other';
+    } else if (type === 'card') {
+      entry.cardholder = $('ef-cardholder')?.value.trim() || '';
+      entry.cardNumber = $('ef-cardNumber')?.value.trim() || '';
+      entry.expiry = $('ef-expiry')?.value.trim() || '';
+      entry.cvv = $('ef-cvv')?.value || '';
+      entry.billing = $('ef-billing')?.value || '';
+    } else {
+      entry.content = $('ef-content')?.value || '';
+      entry.category = $('ef-category')?.value || 'Other';
+    }
+
+    // Update global tags
+    entry.tags.forEach(t => { if (!this.vault.tags.includes(t)) this.vault.tags.push(t); });
+
+    await this.saveVault();
+    this.closePanel();
+    this.renderDashboard();
+    showToast(editId ? 'Entry updated!' : 'Entry added!', 'success');
+  },
+
+  // ── View Entry ──
+  viewEntry(id) {
+    const entry = this.vault.entries.find(e => e.id === id);
+    if (!entry) return;
+
+    let html = '';
+    const copyBtn = (val, label) => `<button class="btn-icon" onclick="Clipboard.copy(\`${this.escapeAttr(val)}\`, '${label}')" title="Copy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>`;
+
+    if (entry.type === 'login') {
+      html = `
+        <div class="form-group"><label>Username / Email</label><div class="flex-gap"><span style="flex:1">${this.escapeHtml(entry.username)}</span>${copyBtn(entry.username, 'Username')}</div></div>
+        <div class="form-group"><label>Password</label><div class="flex-gap"><span id="view-pw" style="flex:1;font-family:var(--font-mono)">••••••••••••</span><button class="btn-icon" onclick="const el=$('view-pw');if(el.textContent.includes('•')){el.textContent='${this.escapeAttr(entry.password)}';setTimeout(()=>el.textContent='••••••••••••',10000)}else{el.textContent='••••••••••••'}" title="Reveal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>${copyBtn(entry.password, 'Password')}</div></div>
+        ${entry.url ? `<div class="form-group"><label>URL</label><a href="${this.escapeAttr(entry.url)}" target="_blank" rel="noopener" style="color:var(--gold)">${this.escapeHtml(entry.url)}</a></div>` : ''}
+        ${entry.category ? `<div class="form-group"><label>Category</label><span class="entry-card-category">${entry.category}</span></div>` : ''}`;
+    } else if (entry.type === 'card') {
+      html = `
+        <div class="form-group"><label>Cardholder</label><span>${this.escapeHtml(entry.cardholder)}</span></div>
+        <div class="form-group"><label>Card Number</label><div class="flex-gap"><span id="view-cn" style="flex:1;font-family:var(--font-mono)">•••• •••• •••• ${(entry.cardNumber || '').slice(-4)}</span><button class="btn-icon" onclick="const el=$('view-cn');if(el.textContent.includes('••••')){el.textContent='${this.escapeAttr(entry.cardNumber)}';setTimeout(()=>el.textContent='•••• •••• •••• ${(entry.cardNumber||'').slice(-4)}',10000)}else{el.textContent='•••• •••• •••• ${(entry.cardNumber||'').slice(-4)}'}" title="Reveal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>${copyBtn(entry.cardNumber, 'Card number')}</div></div>
+        <div style="display:flex;gap:20px">
+          <div class="form-group" style="flex:1"><label>Expiry</label><span>${this.escapeHtml(entry.expiry)}</span></div>
+          <div class="form-group" style="flex:1"><label>CVV</label><div class="flex-gap"><span id="view-cvv" style="font-family:var(--font-mono)">•••</span><button class="btn-icon" onclick="const el=$('view-cvv');if(el.textContent==='•••'){el.textContent='${this.escapeAttr(entry.cvv)}';setTimeout(()=>el.textContent='•••',10000)}else{el.textContent='•••'}" title="Reveal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>${copyBtn(entry.cvv, 'CVV')}</div></div>
+        </div>`;
+    } else {
+      html = `
+        <div class="form-group"><label>Content</label><div style="white-space:pre-wrap;background:var(--old-lace);padding:16px;border-radius:var(--radius-sm);font-size:14px;line-height:1.7">${this.escapeHtml(entry.content)}</div></div>
+        ${entry.category ? `<div class="form-group"><label>Category</label><span class="entry-card-category">${entry.category}</span></div>` : ''}`;
+    }
+
+    if (entry.tags?.length) {
+      html += `<div class="form-group"><label>Tags</label><div style="display:flex;flex-wrap:wrap;gap:6px">${entry.tags.map(t => `<span class="tag">${this.escapeHtml(t)}</span>`).join('')}</div></div>`;
+    }
+    if (entry.notes && entry.type !== 'note') {
+      html += `<div class="form-group"><label>Notes</label><div style="white-space:pre-wrap;font-size:14px;color:var(--warm-gray)">${this.escapeHtml(entry.notes)}</div></div>`;
+    }
+    html += `<div style="font-size:12px;color:var(--camel);margin-top:16px;">Created: ${new Date(entry.createdAt).toLocaleDateString()} · Modified: ${new Date(entry.modifiedAt).toLocaleDateString()}</div>`;
+
+    const footer = `
+      <button class="btn btn-danger btn-sm" onclick="App.deleteEntry('${entry.id}')">Delete</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-secondary" onclick="App.closePanel()">Close</button>
+      <button class="btn btn-primary" onclick="App.showEntryForm('${entry.type}', App.vault.entries.find(e=>e.id==='${entry.id}'))">Edit</button>`;
+
+    this.openPanel(entry.name, html, footer);
+  },
+
+  // ── Delete Entry ──
+  async deleteEntry(id) {
+    if (!confirm('Are you sure you want to delete this entry? This cannot be undone.')) return;
+    this.vault.entries = this.vault.entries.filter(e => e.id !== id);
+    await this.saveVault();
+    this.closePanel();
+    this.renderDashboard();
+    showToast('Entry deleted.', 'warning');
+  },
+
+  // ── Panel Management ──
+  openPanel(title, bodyHtml, footerHtml) {
+    $('panel-title').textContent = title;
+    $('panel-body').innerHTML = bodyHtml;
+    $('panel-footer').innerHTML = footerHtml;
+    $('detail-panel').classList.add('open');
+    $('panel-overlay').classList.add('open');
+  },
+  closePanel() {
+    $('detail-panel').classList.remove('open');
+    $('panel-overlay').classList.remove('open');
+  },
+
+  // ── Password Generator Modal ──
+  showGenerator() {
+    const html = `
+      <div class="gen-controls">
+        <div class="gen-output" id="gen-output">Click Generate</div>
+        <div>
+          <label style="font-size:13px;color:var(--warm-gray);margin-bottom:6px;display:block;">Length</label>
+          <div class="gen-slider-row">
+            <span style="font-size:12px;color:var(--camel)">8</span>
+            <input type="range" id="gen-length" min="8" max="64" value="16" oninput="$('gen-length-val').textContent=this.value">
+            <span style="font-size:12px;color:var(--camel)">64</span>
+            <span class="gen-length" id="gen-length-val">16</span>
+          </div>
+        </div>
+        <div>
+          <label style="font-size:13px;color:var(--warm-gray);margin-bottom:8px;display:block;">Character Sets</label>
+          <div class="gen-toggles">
+            <label class="gen-toggle active" onclick="this.classList.toggle('active')"><input type="checkbox" id="gen-upper" checked> A–Z</label>
+            <label class="gen-toggle active" onclick="this.classList.toggle('active')"><input type="checkbox" id="gen-lower" checked> a–z</label>
+            <label class="gen-toggle active" onclick="this.classList.toggle('active')"><input type="checkbox" id="gen-nums" checked> 0–9</label>
+            <label class="gen-toggle active" onclick="this.classList.toggle('active')"><input type="checkbox" id="gen-syms" checked> !@#$</label>
+            <label class="gen-toggle" onclick="this.classList.toggle('active')"><input type="checkbox" id="gen-exclude"> No Ambiguous</label>
+          </div>
+        </div>
+        <div class="gen-actions">
+          <button class="btn btn-primary" onclick="App.runGenerator()">Generate</button>
+          <button class="btn btn-secondary" onclick="Clipboard.copy($('gen-output').textContent, 'Password')">Copy</button>
+        </div>
+      </div>`;
+
+    this.openPanel('Password Generator', html, '<button class="btn btn-secondary" onclick="App.closePanel()">Close</button>');
+    this.runGenerator();
+  },
+
+  runGenerator() {
+    const pw = Generator.generate(
+      parseInt($('gen-length').value),
+      {
+        uppercase: $('gen-upper').checked,
+        lowercase: $('gen-lower').checked,
+        numbers: $('gen-nums').checked,
+        symbols: $('gen-syms').checked,
+        excludeAmbiguous: $('gen-exclude').checked
+      }
+    );
+    $('gen-output').textContent = pw;
+    // Show strength
+    const s = getPasswordStrength(pw);
+    $('gen-output').style.borderColor = s.color;
+  },
+
+  // ── Settings ──
+  showSettings() {
+    $('view-dashboard').classList.add('hidden');
+    $('view-settings').classList.remove('hidden');
+    $('setting-autolock').value = this.settings.autoLockMinutes;
+    $('setting-clipboard').value = this.settings.clipboardSeconds;
+  },
+  showDashboard() {
+    this.renderDashboard();
+  },
+  updateSetting(key, value) {
+    this.settings[key] = parseInt(value);
+    localStorage.setItem('aureum_settings_public', JSON.stringify(this.settings));
+    if (key === 'autoLockMinutes') this.resetAutoLock();
+    showToast('Setting updated.', 'success');
+  },
+
+  // ── Export / Import ──
+  async exportEncrypted() {
+    if (!this.vault) return;
+    const encrypted = localStorage.getItem('aureum_vault');
+    const blob = new Blob([encrypted], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `aureum-vault-backup-${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Encrypted backup downloaded.', 'success');
+  },
+
+  exportCSV() {
+    if (!this.vault) return;
+    if (!confirm('WARNING: This exports all your data in PLAINTEXT. Anyone with this file can read your passwords. Continue?')) return;
+    const rows = [['Type', 'Name', 'Username', 'Password', 'URL', 'Category', 'Tags', 'Notes', 'CardNumber', 'Expiry', 'CVV', 'Content']];
+    this.vault.entries.forEach(e => {
+      rows.push([
+        e.type, e.name || '', e.username || '', e.password || '', e.url || '',
+        e.category || '', (e.tags || []).join(';'), e.notes || '',
+        e.cardNumber || '', e.expiry || '', e.cvv || '', e.content || ''
+      ]);
+    });
+    const csv = rows.map(r => r.map(c => `"${(c+'').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `aureum-vault-export-${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('CSV exported. Keep this file secure!', 'warning');
+  },
+
+  async importEncrypted(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const text = await file.text();
+    const pw = prompt('Enter the master password used when this backup was created:');
+    if (!pw) return;
+    try {
+      const vault = await Crypto.decrypt(text, pw);
+      if (!vault.entries) throw new Error('Invalid vault');
+      // Merge
+      let added = 0;
+      vault.entries.forEach(e => {
+        if (!this.vault.entries.find(x => x.id === e.id)) {
+          this.vault.entries.push(e);
+          added++;
+        }
+      });
+      await this.saveVault();
+      this.renderDashboard();
+      showToast(`Imported ${added} new entries.`, 'success');
+    } catch(e) {
+      showToast('Failed to decrypt backup. Wrong password?', 'error');
+    }
+    input.value = '';
+  },
+
+  async importCSV(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const text = await file.text();
+    const lines = text.split('\n').filter(l => l.trim());
+    if (lines.length < 2) { showToast('CSV appears empty.', 'error'); return; }
+
+    // Simple CSV parser
+    const parseRow = (line) => {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        if (line[i] === '"') { if (inQuotes && line[i+1] === '"') { current += '"'; i++; } else { inQuotes = !inQuotes; } }
+        else if (line[i] === ',' && !inQuotes) { result.push(current); current = ''; }
+        else { current += line[i]; }
+      }
+      result.push(current);
+      return result;
+    };
+
+    const headers = parseRow(lines[0]).map(h => h.trim().toLowerCase());
+    let added = 0;
+    for (let i = 1; i < lines.length; i++) {
+      const cols = parseRow(lines[i]);
+      const get = (name) => { const idx = headers.indexOf(name); return idx >= 0 ? (cols[idx] || '').trim() : ''; };
+      const type = get('type') || 'login';
+      const entry = {
+        id: generateId(),
+        type,
+        name: get('name') || get('title') || `Import ${i}`,
+        username: get('username') || get('email') || '',
+        password: get('password') || '',
+        url: get('url') || get('website') || '',
+        category: get('category') || 'Other',
+        tags: (get('tags') || '').split(';').filter(Boolean),
+        notes: get('notes') || '',
+        cardNumber: get('cardnumber') || '',
+        expiry: get('expiry') || '',
+        cvv: get('cvv') || '',
+        content: get('content') || '',
+        createdAt: new Date().toISOString(),
+        modifiedAt: new Date().toISOString(),
+        favorite: false
+      };
+      this.vault.entries.push(entry);
+      added++;
+    }
+    await this.saveVault();
+    this.renderDashboard();
+    showToast(`Imported ${added} entries from CSV.`, 'success');
+    input.value = '';
+  },
+
+  // ── Change Password ──
+  showChangePassword() {
+    const html = `
+      <div class="form-group"><label>Current Password</label><input type="password" class="form-input form-input-mono" id="cp-current"></div>
+      <div class="form-group"><label>New Password</label>
+        <input type="password" class="form-input form-input-mono" id="cp-new" oninput="App.updateStrengthMeterCP(this.value)">
+        <div class="strength-meter"><div id="cp-strength-fill" class="strength-meter-fill"></div></div>
+        <div id="cp-strength-label" class="strength-label"></div>
+      </div>
+      <div class="form-group"><label>Confirm New Password</label><input type="password" class="form-input form-input-mono" id="cp-confirm"></div>
+      <div id="cp-error" style="color:var(--error);font-size:13px;min-height:20px;"></div>`;
+    const footer = `
+      <button class="btn btn-secondary" onclick="App.closePanel()">Cancel</button>
+      <button class="btn btn-primary" onclick="App.handleChangePassword()">Change Password</button>`;
+    this.openPanel('Change Master Password', html, footer);
+  },
+
+  updateStrengthMeterCP(pw) {
+    const s = getPasswordStrength(pw);
+    $('cp-strength-fill').style.width = s.score + '%';
+    $('cp-strength-fill').style.background = s.color;
+    $('cp-strength-label').textContent = s.label;
+    $('cp-strength-label').style.color = s.color;
+  },
+
+  async handleChangePassword() {
+    const current = $('cp-current').value;
+    const newPw = $('cp-new').value;
+    const confirm = $('cp-confirm').value;
+    const err = $('cp-error');
+
+    if (current !== this.password) { err.textContent = 'Current password is incorrect.'; return; }
+    if (newPw.length < 12) { err.textContent = 'New password must be at least 12 characters.'; return; }
+    if (newPw !== confirm) { err.textContent = 'New passwords do not match.'; return; }
+
+    this.password = newPw;
+    await this.saveVault();
+    this.closePanel();
+    showToast('Master password changed. Remember your new password!', 'success');
+  },
+
+  // ── Destroy Vault ──
+  destroyVault() {
+    const confirm1 = confirm('This will PERMANENTLY DELETE all your stored passwords, cards, and notes. This cannot be undone.');
+    if (!confirm1) return;
+    const confirm2 = prompt('Type "DESTROY" to confirm:');
+    if (confirm2 !== 'DESTROY') { showToast('Cancelled.', 'warning'); return; }
+
+    localStorage.removeItem('aureum_vault');
+    localStorage.removeItem('aureum_hint');
+    localStorage.removeItem('aureum_settings_public');
+    this.vault = null;
+    this.password = null;
+    this.showScreen('setup');
+    showToast('Vault destroyed.', 'error');
+  },
+
+  // ── Escape Helpers ──
+  escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  },
+  escapeAttr(str) {
+    if (!str) return '';
+    return str.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+  }
+};
+
+// ── Boot ──
+document.addEventListener('DOMContentLoaded', () => App.init());
+</script>
+</body>
+</html>
